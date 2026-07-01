@@ -5,10 +5,18 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import * as z from 'zod'
 
+const BROCHURE_PDF_PATH = '/brochures/rehoboth-haven-leaflet.pdf'
+
 const brochureFormSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
   email: z.string().email('Please enter a valid email address'),
-  phone: z.string().min(10, 'Please enter a valid phone number').optional(),
+  phone: z
+    .string()
+    .optional()
+    .refine(
+      (value) => !value || value.replace(/\s/g, '').length >= 10,
+      'Please enter a valid phone number'
+    ),
 })
 
 type BrochureFormData = z.infer<typeof brochureFormSchema>
@@ -31,31 +39,29 @@ export default function DownloadBrochureForm({ className = '' }: DownloadBrochur
     resolver: zodResolver(brochureFormSchema),
   })
 
-  const onSubmit = async (data: BrochureFormData) => {
+  const triggerBrochureDownload = () => {
+    const link = document.createElement('a')
+    link.href = BROCHURE_PDF_PATH
+    link.download = 'Rehoboth-Haven-Brochure.pdf'
+    link.rel = 'noopener noreferrer'
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+  }
+
+  const onSubmit = async (_data: BrochureFormData) => {
     setIsSubmitting(true)
     setSubmitError(null)
 
     try {
-      // TODO: Replace with actual API endpoint
-      // const response = await fetch('/api/download-brochure', {
-      //   method: 'POST',
-      //   headers: { 'Content-Type': 'application/json' },
-      //   body: JSON.stringify(data),
-      // })
-
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000))
-
-      // In production, this would trigger the PDF download
-      // For now, we'll just show success
+      triggerBrochureDownload()
       setSubmitSuccess(true)
       reset()
-      
-      // Reset success message after 5 seconds
+
       setTimeout(() => {
         setSubmitSuccess(false)
       }, 5000)
-    } catch (error) {
+    } catch {
       setSubmitError('Something went wrong. Please try again or contact us directly.')
     } finally {
       setIsSubmitting(false)
@@ -81,7 +87,12 @@ export default function DownloadBrochureForm({ className = '' }: DownloadBrochur
           </svg>
           <div>
             <h3 className="text-lg font-semibold text-green-900">Thank you!</h3>
-            <p className="text-green-700">Your brochure download should start shortly. If it doesn&apos;t, please check your email.</p>
+            <p className="text-green-700">
+              Your brochure download should start shortly. If it doesn&apos;t,{' '}
+              <a href={BROCHURE_PDF_PATH} className="underline font-medium" download>
+                click here to download the PDF
+              </a>.
+            </p>
           </div>
         </div>
       </div>
@@ -172,4 +183,3 @@ export default function DownloadBrochureForm({ className = '' }: DownloadBrochur
     </div>
   )
 }
-

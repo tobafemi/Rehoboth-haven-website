@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { generatePageSEO } from '@/lib/seo'
 import ServiceCard from '@/components/ServiceCard'
-import CQCRegulatedServicesDisclaimer from '@/components/CQCRegulatedServicesDisclaimer'
 
 export const metadata: Metadata = generatePageSEO({
   title: 'Our Home Care Services | Domiciliary Care in Medway & Kent',
@@ -30,7 +29,7 @@ const careServices = [
     image: '/images/medication-support.jpg',
     features: [
       'Medication reminders and assistance',
-      'Nurse-led clinical oversight',
+      'Trained, competency-assessed carers',
       'Prescription management',
       'Safety and compliance focus',
     ],
@@ -104,9 +103,6 @@ export default function OurCarePage() {
           </div>
         </div>
       </section>
-
-      {/* Legal Disclaimer */}
-      <CQCRegulatedServicesDisclaimer />
 
       {/* Care Services */}
       <section className="py-16">

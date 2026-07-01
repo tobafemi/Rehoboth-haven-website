@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { cn } from '@/lib/utils'
+import { contactInfo } from '@/lib/contact'
 
 const navigation = [
   { name: 'Home', href: '/' },
@@ -32,11 +33,10 @@ const navigation = [
   },
   { name: 'Why Choose Us', href: '/why-choose-us' },
   { name: 'Areas We Cover', href: '/areas-we-cover' },
-  { name: 'Meet The Team', href: '/meet-the-team' },
   { name: 'Contact', href: '/contact' },
 ]
 
-const phoneNumber = '07883 669445'
+const phoneNumber = contactInfo.phone
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)

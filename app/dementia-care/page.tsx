@@ -3,7 +3,6 @@ import Link from 'next/link'
 import { generatePageSEO } from '@/lib/seo'
 import RequestConsultationForm from '@/components/RequestConsultationForm'
 import Testimonials from '@/components/Testimonials'
-import CQCRegulatedServicesDisclaimer from '@/components/CQCRegulatedServicesDisclaimer'
 
 export const metadata: Metadata = generatePageSEO({
   title: 'Dementia Care at Home in Medway & Kent | Specialized Memory Care',
@@ -39,14 +38,11 @@ export default function DementiaCarePage() {
             <p className="mt-6 text-lg leading-8 text-gray-200">
               Specialised support for individuals living with dementia, focusing on routine, safety, 
               and cognitive stimulation in the comfort of your own home. Our nurse-led team provides 
-              compassionate, expert care that promotes dignity and quality of life.
+              compassionate care that promotes dignity and quality of life.
             </p>
           </div>
         </div>
       </section>
-
-      {/* Legal Disclaimer */}
-      <CQCRegulatedServicesDisclaimer />
 
       {/* Main Content */}
       <section className="py-16">
@@ -57,7 +53,7 @@ export default function DementiaCarePage() {
                 <h2 className="text-3xl font-bold text-foreground mb-6">Specialised Dementia Care at Home</h2>
                 <p className="text-lg text-muted-foreground mb-6">
                   Caring for a loved one with dementia requires specialised knowledge, patience, and 
-                  understanding. At Rehoboth Haven, we provide expert dementia and Alzheimer&apos;s care 
+                  understanding. At Rehoboth Haven, we provide dementia and Alzheimer&apos;s care 
                   in your own home, focusing on maintaining dignity, promoting independence, and 
                   enhancing quality of life in familiar surroundings.
                 </p>

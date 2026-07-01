@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import * as z from 'zod'
+import { contactInfo } from '@/lib/contact'
 
 const consultationFormSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
@@ -66,7 +67,7 @@ export default function RequestConsultationForm({
       setSubmitError(
         error instanceof Error 
           ? error.message 
-          : 'Something went wrong. Please try again or call us directly at 07883 669445.'
+          : `Something went wrong. Please try again or call us directly at ${contactInfo.phone}.`
       )
     } finally {
       setIsSubmitting(false)
@@ -182,7 +183,6 @@ export default function RequestConsultationForm({
             <option value="mobility-assistance">Mobility Assistance</option>
             <option value="dementia-care">Dementia Care</option>
             <option value="respite-care">Respite Care</option>
-            <option value="palliative-care">Palliative & End-of-Life Care</option>
             <option value="post-hospital">Post-Hospital Discharge Care</option>
             <option value="not-sure">Not Sure / General Enquiry</option>
           </select>

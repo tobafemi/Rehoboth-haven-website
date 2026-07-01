@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { contactInfo, formatFooterAddress, phoneTelLink } from '@/lib/contact'
 
 const navigation = {
   care: [
@@ -13,7 +14,6 @@ const navigation = {
   about: [
     { name: 'Why Choose Us', href: '/why-choose-us' },
     { name: 'Areas We Cover', href: '/areas-we-cover' },
-    { name: 'Meet The Team', href: '/meet-the-team' },
   ],
   blogs: [
     { name: 'Blogs & News', href: '/blogs' },
@@ -23,16 +23,6 @@ const navigation = {
     { name: 'Signs Your Loved One Needs Care', href: '/blogs/signs-loved-one-needs-home-care-red-flags' },
     { name: 'A Day in the Life of a Carer', href: '/blogs/what-does-caregiver-do-day-in-life-rehoboth-haven-carer' },
   ],
-  contact: [
-    { name: 'Contact Us', href: '/contact' },
-    { name: 'Request Consultation', href: '/contact#consultation' },
-  ],
-}
-
-const contactInfo = {
-  phone: '07883 669445',
-  email: 'rehobothaven@gmail.com',
-  address: '99 Academy Drive, ME7 3EG, Gillingham',
 }
 
 export default function Footer() {
@@ -49,16 +39,16 @@ export default function Footer() {
             <div>
               <h3 className="text-lg font-semibold">Rehoboth Haven Care</h3>
               <p className="mt-4 text-base text-gray-300">
-                Nurse-led domiciliary care in Medway and Kent. Providing compassionate, professional home care managed by Registered Nurses. CQC registration pending.
+                Nurse-led domiciliary care in Medway and Kent. Providing compassionate, professional home care managed by Registered Nurses. CQC Registered.
               </p>
             </div>
             <div className="space-y-4">
               <div>
-                <h4 className="text-sm font-semibold uppercase tracking-wider">Contact Us</h4>
+                <h4 className="text-sm font-semibold uppercase tracking-wider">Get In Touch</h4>
                 <ul className="mt-4 space-y-2">
                   <li>
                     <a
-                      href={`tel:${contactInfo.phone.replace(/\s/g, '')}`}
+                      href={`tel:${phoneTelLink()}`}
                       className="text-base text-gray-300 hover:text-white transition-colors"
                     >
                       {contactInfo.phone}
@@ -73,7 +63,7 @@ export default function Footer() {
                     </a>
                   </li>
                   <li className="text-base text-gray-300">
-                    {contactInfo.address}
+                    {formatFooterAddress()}
                   </li>
                 </ul>
               </div>
@@ -131,16 +121,24 @@ export default function Footer() {
               <div className="mt-10 md:mt-0">
                 <h3 className="text-sm font-semibold uppercase tracking-wider">Contact</h3>
                 <ul role="list" className="mt-4 space-y-4">
-                  {navigation.contact.map((item) => (
-                    <li key={item.name}>
-                      <Link
-                        href={item.href}
-                        className="text-base text-gray-300 hover:text-white transition-colors"
-                      >
-                        {item.name}
-                      </Link>
-                    </li>
-                  ))}
+                  <li>
+                    <Link
+                      href="/contact"
+                      className="text-base text-gray-300 hover:text-white transition-colors"
+                    >
+                      Contact Us
+                    </Link>
+                    <ul role="list" className="mt-2 ml-4 space-y-2 border-l border-gray-600 pl-4">
+                      <li>
+                        <Link
+                          href="/contact#consultation"
+                          className="text-base text-gray-300 hover:text-white transition-colors"
+                        >
+                          Request Consultation
+                        </Link>
+                      </li>
+                    </ul>
+                  </li>
                 </ul>
               </div>
             </div>
@@ -148,11 +146,10 @@ export default function Footer() {
         </div>
         <div className="mt-12 border-t border-primary pt-8">
           <p className="text-base text-gray-300 xl:text-center">
-            &copy; {currentYear} Rehoboth Haven Care. All rights reserved. | CQC Registration Pending
+            &copy; {currentYear} Rehoboth Haven Care. All rights reserved. | CQC Registered
           </p>
         </div>
       </div>
     </footer>
   )
 }
-

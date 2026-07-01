@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { generatePageSEO } from '@/lib/seo'
 import { localBusinessSchema } from '@/lib/schema'
+import { contactInfo, formatFullAddress, phoneTelLink } from '@/lib/contact'
 import RequestConsultationForm from '@/components/RequestConsultationForm'
 import DownloadBrochureForm from '@/components/DownloadBrochureForm'
 
@@ -10,24 +11,7 @@ export const metadata: Metadata = generatePageSEO({
   path: '/contact',
 })
 
-const contactInfo = {
-  phone: '07883 669445',
-  email: 'rehobothaven@gmail.com',
-  address: {
-    street: '99 Academy Drive',
-    city: 'Gillingham',
-    county: 'Kent',
-    postcode: 'ME7 3EG',
-  },
-  officeHours: {
-    weekdays: '9:00 AM - 5:00 PM',
-    weekends: '10:00 AM - 4:00 PM',
-  },
-}
-
 export default function ContactPage() {
-  const fullAddress = `${contactInfo.address.street}, ${contactInfo.address.city}, ${contactInfo.address.county}${contactInfo.address.postcode ? ` ${contactInfo.address.postcode}` : ''}`.trim()
-
   return (
     <>
       <script
@@ -36,7 +20,6 @@ export default function ContactPage() {
       />
       
       <div className="bg-white">
-        {/* Hero Section */}
         <section className="bg-primary-dark text-white py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl">
@@ -51,7 +34,6 @@ export default function ContactPage() {
           </div>
         </section>
 
-        {/* Contact Information */}
         <section className="py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid gap-12 lg:grid-cols-3">
@@ -65,7 +47,7 @@ export default function ContactPage() {
                           Phone
                         </h3>
                         <a
-                          href={`tel:${contactInfo.phone.replace(/\s/g, '')}`}
+                          href={`tel:${phoneTelLink()}`}
                           className="text-lg font-medium text-primary hover:underline"
                         >
                           {contactInfo.phone}
@@ -95,7 +77,7 @@ export default function ContactPage() {
                           Address
                         </h3>
                         <address className="text-lg font-medium text-foreground not-italic">
-                          {fullAddress || `${contactInfo.address.city}, ${contactInfo.address.county}`}
+                          {formatFullAddress()}
                         </address>
                       </div>
 
@@ -117,7 +99,7 @@ export default function ContactPage() {
                       For urgent matters outside office hours, please call our emergency line.
                     </p>
                     <a
-                      href={`tel:${contactInfo.phone.replace(/\s/g, '')}`}
+                      href={`tel:${phoneTelLink()}`}
                       className="inline-flex items-center rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors"
                     >
                       <svg
@@ -141,7 +123,6 @@ export default function ContactPage() {
 
               <div className="lg:col-span-2">
                 <div className="space-y-12">
-                  {/* Request Consultation Form */}
                   <div id="consultation">
                     <RequestConsultationForm
                       title="Request a Free Consultation"
@@ -149,7 +130,6 @@ export default function ContactPage() {
                     />
                   </div>
 
-                  {/* Download Brochure Form */}
                   <div>
                     <DownloadBrochureForm />
                   </div>
@@ -159,7 +139,6 @@ export default function ContactPage() {
           </div>
         </section>
 
-        {/* Map Section */}
         <section className="bg-secondary py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-8">
@@ -187,4 +166,3 @@ export default function ContactPage() {
     </>
   )
 }
-

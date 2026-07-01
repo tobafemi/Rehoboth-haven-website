@@ -35,11 +35,8 @@ export default function RespiteCarePage() {
               <div className="prose prose-lg max-w-none">
                 <h2 className="text-3xl font-bold text-foreground mb-6">Supporting Family Carers</h2>
                 <p className="text-lg text-muted-foreground mb-6">
-                  Caring for a loved one is rewarding, but it can also be physically and emotionally 
-                  demanding. Our carer respite service provides flexible in-home care support, giving 
-                  family carers the opportunity to rest, recharge, or attend to other commitments, 
-                  knowing their loved one is receiving the same high-quality, nurse-led care in the 
-                  comfort of their own home.
+                  Live in care from Rehoboth Haven Limited provides round the clock support for individuals who need continuous assistance to remain safe, comfortable, and independent at home. A dedicated care professional lives in the home and offers personalised, one to one support tailored to the person&apos;s needs, routines, and preferences.
+                  Our live in care service is fully compliant with our CQC registration for Personal Care, and focuses on dignity, independence, and compassionate support.
                 </p>
 
                 <h3 className="text-2xl font-semibold text-foreground mt-8 mb-4">When Carer Respite Can Help</h3>

@@ -56,8 +56,8 @@ const differentiators = [
     ),
   },
   {
-    title: 'CQC Registration Pending',
-    description: 'We have submitted our application to the Care Quality Commission and are awaiting registration approval. We operate to CQC standards and are committed to maintaining the highest standards of domiciliary care.',
+    title: 'CQC Registered',
+    description: 'Registered with the Care Quality Commission, the independent regulator of health and social care in England. We are committed to maintaining the highest standards of domiciliary care.',
     icon: (
       <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
@@ -148,7 +148,7 @@ export default function WhyChooseUsPage() {
                   <svg className="h-6 w-6 text-gold mr-3 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
                     </svg>
-                  <span><strong className="text-foreground">Clinical Excellence:</strong> Nurse-led management ensures clinical oversight, safety, and professional standards that exceed typical domiciliary care agencies</span>
+                  <span><strong className="text-foreground">Excellence:</strong> Health and safety sits at the heart of our service, delivered with professional standards that go far beyond what is typically seen in standard domiciliary care agencies</span>
                 </li>
                 <li className="flex items-start">
                   <svg className="h-6 w-6 text-gold mr-3 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
@@ -196,15 +196,14 @@ export default function WhyChooseUsPage() {
           <div className="rounded-lg bg-primary/5 p-8">
             <div className="grid gap-8 lg:grid-cols-2">
               <div>
-                <h2 className="text-3xl font-bold text-foreground mb-4">CQC Registration Pending</h2>
+                <h2 className="text-3xl font-bold text-foreground mb-4">CQC Registered</h2>
                 <p className="text-lg text-muted-foreground mb-4">
-                  Rehoboth Haven has submitted our application for registration with the Care Quality Commission (CQC), 
-                  the independent regulator of health and social care in England. We are expecting a positive response shortly.
+                  Rehoboth Haven is registered with the Care Quality Commission (CQC), 
+                  the independent regulator of health and social care in England.
                 </p>
                 <p className="text-muted-foreground mb-6">
-                  We have designed our service to meet CQC standards and are committed to maintaining 
-                  the highest standards of domiciliary care once registered. Our commitment to quality care is demonstrated through our 
-                  nurse-led approach, which will ensure that clinical governance and patient safety are at the forefront of 
+                  We are committed to maintaining the highest standards of domiciliary care. Our commitment to quality care is demonstrated through our 
+                  nurse-led approach, which ensures that clinical governance and patient safety are at the forefront of 
                   everything we do.
                 </p>
                 <Link
@@ -219,7 +218,7 @@ export default function WhyChooseUsPage() {
                   <svg className="h-16 w-16 text-primary mx-auto mb-4" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
                   </svg>
-                  <p className="text-sm font-semibold text-foreground">CQC Registration Pending</p>
+                  <p className="text-sm font-semibold text-foreground">CQC Registered</p>
                   <p className="text-xs text-muted-foreground mt-2">Care Quality Commission</p>
                 </div>
               </div>

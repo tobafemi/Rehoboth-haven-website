@@ -1,4 +1,5 @@
 import { LocalBusiness, WithContext } from 'schema-dts'
+import { contactInfo, phoneTelLink } from '@/lib/contact'
 
 export const localBusinessSchema: WithContext<LocalBusiness> = {
   '@context': 'https://schema.org',
@@ -7,11 +8,11 @@ export const localBusinessSchema: WithContext<LocalBusiness> = {
   name: 'Rehoboth Haven Care',
   description: 'Nurse-led domiciliary care agency providing expert, personalised home care in Medway and Kent. Managed by Registered Nurses with NHS experience.',
   url: 'https://rehobothhaven.co.uk',
-  telephone: '+447883669445',
-  email: 'rehobothaven@gmail.com',
+  telephone: `+44${phoneTelLink().replace(/^0/, '')}`,
+  email: contactInfo.email,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: '99 Academy Drive',
+    streetAddress: contactInfo.address.street,
     addressLocality: 'Gillingham',
     addressRegion: 'Kent',
     postalCode: 'ME7 3EG',

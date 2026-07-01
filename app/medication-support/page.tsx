@@ -2,11 +2,10 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { generatePageSEO } from '@/lib/seo'
 import RequestConsultationForm from '@/components/RequestConsultationForm'
-import CQCRegulatedServicesDisclaimer from '@/components/CQCRegulatedServicesDisclaimer'
 
 export const metadata: Metadata = generatePageSEO({
   title: 'Medication Support at Home in Medway & Kent | Rehoboth Haven',
-  description: 'Professional medication support and reminders at home in Medway and Kent. Overseen by Registered Nurses. Timely medication assistance to ensure safety and compliance.',
+  description: 'Professional medication support and reminders at home in Medway and Kent. Timely medication assistance to ensure safety and compliance.',
   path: '/medication-support',
 })
 
@@ -18,27 +17,25 @@ export default function MedicationSupportPage() {
           <div className="max-w-3xl">
             <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Medication Support at Home</h1>
             <p className="mt-6 text-lg leading-8 text-gray-200">
-              Timely reminders and assistance with medication, overseen by a clinically-experienced team 
-              of Registered Nurses. Ensuring medication safety and compliance in the comfort of your own home.
+              Timely reminders and assistance with medication from trained, competency-assessed carers.
+              Ensuring medication safety and compliance in the comfort of your own home.
             </p>
           </div>
         </div>
       </section>
-
-      {/* Legal Disclaimer */}
-      <CQCRegulatedServicesDisclaimer />
 
       <section className="py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-3">
             <div className="lg:col-span-2">
               <div className="prose prose-lg max-w-none">
-                <h2 className="text-3xl font-bold text-foreground mb-6">Expert Medication Management</h2>
+                <h2 className="text-3xl font-bold text-foreground mb-6">Expert Medication Support & Administration</h2>
                 <p className="text-lg text-muted-foreground mb-6">
-                  Managing medications correctly is crucial for health and wellbeing. Our medication support 
-                  service provides peace of mind, ensuring medications are taken at the right time, in the 
-                  correct dosage, and in accordance with prescriptions. With our nurse-led approach, you can 
-                  be confident that medication management is handled with clinical expertise.
+                  Managing medications safely is essential for health and wellbeing. At Rehoboth Haven Limited, 
+                  our medication support service provides reassurance that medicines are taken correctly, on time, 
+                  and in line with the prescriber&apos;s instructions. Our carers are fully trained and assessed as 
+                  competent in safe medication practices, giving you confidence in the quality and reliability of 
+                  the support provided.
                 </p>
 
                 <h3 className="text-2xl font-semibold text-foreground mt-8 mb-4">What We Offer</h3>
@@ -75,18 +72,10 @@ export default function MedicationSupportPage() {
                   </li>
                 </ul>
 
-                <h3 className="text-2xl font-semibold text-foreground mt-8 mb-4">Nurse-Led Clinical Oversight</h3>
-                <p className="text-muted-foreground mb-4">
-                  Our Registered Nurse managers provide clinical oversight of all medication support, ensuring 
-                  that care is delivered safely and in accordance with best practice. This nurse-led approach 
-                  means you benefit from clinical expertise and professional standards that exceed typical 
-                  domiciliary care agencies.
-                </p>
-
                 <h3 className="text-2xl font-semibold text-foreground mt-8 mb-4">Safety & Compliance</h3>
                 <p className="text-muted-foreground mb-4">
-                  Medication safety is our priority. Our carers are trained in medication management and work 
-                  under the clinical supervision of Registered Nurses. We ensure:
+                  Medication safety is our priority. We follow robust policies, regular refresher training, and 
+                  competency assessments to ensure safe, consistent practice. Our approach includes:
                 </p>
                 <ul className="space-y-2 text-muted-foreground mb-6">
                   <li className="flex items-start">
@@ -99,25 +88,55 @@ export default function MedicationSupportPage() {
                     <svg className="h-5 w-5 text-gold mr-2 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
                     </svg>
-                    <span>Accurate dosage administration</span>
+                    <span>Accurate and safe administration</span>
                   </li>
                   <li className="flex items-start">
                     <svg className="h-5 w-5 text-gold mr-2 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
                     </svg>
-                    <span>Timely medication administration</span>
+                    <span>Timely medication support including medication reminders</span>
                   </li>
                   <li className="flex items-start">
                     <svg className="h-5 w-5 text-gold mr-2 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
                     </svg>
-                    <span>Proper storage of medications</span>
+                    <span>Safe storage of medicines within the home</span>
                   </li>
                   <li className="flex items-start">
                     <svg className="h-5 w-5 text-gold mr-2 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
                     </svg>
-                    <span>Clear communication with healthcare providers</span>
+                    <span>Support with opening medicine containers</span>
+                  </li>
+                  <li className="flex items-start">
+                    <svg className="h-5 w-5 text-gold mr-2 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                    </svg>
+                    <span>We administer from original packaging or blister packs</span>
+                  </li>
+                  <li className="flex items-start">
+                    <svg className="h-5 w-5 text-gold mr-2 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                    </svg>
+                    <span>Liaising with pharmacies, GPs, and healthcare professionals to support smooth medication supply and continuity</span>
+                  </li>
+                  <li className="flex items-start">
+                    <svg className="h-5 w-5 text-gold mr-2 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                    </svg>
+                    <span>Accurate and clear documentation of all medication support provided, including MAR chart completion</span>
+                  </li>
+                  <li className="flex items-start">
+                    <svg className="h-5 w-5 text-gold mr-2 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                    </svg>
+                    <span>Observing for potential side effects or changes and reporting</span>
+                  </li>
+                  <li className="flex items-start">
+                    <svg className="h-5 w-5 text-gold mr-2 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                    </svg>
+                    <span>Raising concerns promptly to family members or healthcare professionals</span>
                   </li>
                 </ul>
               </div>
@@ -157,4 +176,3 @@ export default function MedicationSupportPage() {
     </div>
   )
 }
-

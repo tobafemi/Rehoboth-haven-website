@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
+import { contactInfo, formatFooterAddress, phoneTelLink } from '@/lib/contact'
 
 export async function POST(request: NextRequest) {
-  // Initialize Resend inside the function to avoid build-time errors
   const resendApiKey = process.env.RESEND_API_KEY
   if (!resendApiKey) {
     return NextResponse.json(
@@ -15,7 +15,6 @@ export async function POST(request: NextRequest) {
     const body = await request.json()
     const { name, email, phone, careNeeds, message } = body
 
-    // Validate required fields
     if (!name || !email || !phone) {
       return NextResponse.json(
         { error: 'Missing required fields' },
@@ -23,17 +22,15 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Format care needs for display
     const careNeedsDisplay = careNeeds 
       ? careNeeds.split('-').map((word: string) => 
           word.charAt(0).toUpperCase() + word.slice(1)
         ).join(' ')
       : 'Not specified'
 
-    // Send email to your business email
     const { data, error } = await resend.emails.send({
-      from: 'Rehoboth Haven <Team@rehobothaven.com>', // Using verified domain
-      to: ['rehobothaven@gmail.com'], // Consultation requests go here
+      from: 'Rehoboth Haven <Team@rehobothaven.com>',
+      to: [contactInfo.email],
       subject: `New Consultation Request from ${name}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
@@ -65,10 +62,9 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Optional: Send confirmation email to the user
     try {
       await resend.emails.send({
-        from: 'Rehoboth Haven <Team@rehobothaven.com>', // Using verified domain
+        from: 'Rehoboth Haven <Team@rehobothaven.com>',
         to: [email],
         subject: 'Thank you for your consultation request - Rehoboth Haven Care',
         html: `
@@ -89,20 +85,19 @@ export async function POST(request: NextRequest) {
 
             <div style="background-color: #fff8dc; padding: 15px; border-left: 4px solid #DAA520; margin: 20px 0;">
               <p style="margin: 0;"><strong>Need immediate assistance?</strong></p>
-              <p style="margin: 5px 0 0 0;">Call us at <a href="tel:07883669445" style="color: #4B0082; font-weight: bold;">07883 669445</a></p>
+              <p style="margin: 5px 0 0 0;">Call us at <a href="tel:${phoneTelLink()}" style="color: #4B0082; font-weight: bold;">${contactInfo.phone}</a></p>
             </div>
 
             <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #ddd; color: #666; font-size: 12px;">
               <p><strong>Rehoboth Haven Care</strong></p>
-              <p>99 Academy Drive, ME7 3EG, Gillingham</p>
-              <p>Email: <a href="mailto:rehobothaven@gmail.com">rehobothaven@gmail.com</a> | Phone: <a href="tel:07883669445">07883 669445</a></p>
-              <p style="margin-top: 10px;">Nurse-led domiciliary care in Medway and Kent | CQC Registration Pending</p>
+              <p>${formatFooterAddress()}</p>
+              <p>Email: <a href="mailto:${contactInfo.email}">${contactInfo.email}</a> | Phone: <a href="tel:${phoneTelLink()}">${contactInfo.phone}</a></p>
+              <p style="margin-top: 10px;">Nurse-led domiciliary care in Medway and Kent | CQC Registered</p>
             </div>
           </div>
         `,
       })
     } catch (confirmationError) {
-      // Don't fail the whole request if confirmation email fails
       console.error('Failed to send confirmation email:', confirmationError)
     }
 
@@ -115,4 +110,3 @@ export async function POST(request: NextRequest) {
     )
   }
 }
-
